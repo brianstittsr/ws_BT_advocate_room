@@ -7,12 +7,13 @@ A standalone JavaScript role-playing prototype based on Chapter 5, “The Split.
 From this folder:
 
 ```powershell
-python -m http.server 4173
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:4173`.
+Then open `http://localhost:3000`.
 
-The application works without generated video. To add cinematic clips, create a `media` folder and follow `AI_VIDEO_PROMPTS.md`.
+The application works without generated video. To add cinematic clips, place them in `public/media` and follow `AI_VIDEO_PROMPTS.md`.
 
 ## Prototype boundaries
 

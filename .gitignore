@@ -1,4 +1,19 @@
+# Dependencies
+node_modules
+
+# Next.js
+.next
+out
+
+# Vercel
+.vercel
+
+# Logs
+*.log
 server.log
 server.err.log
+
+# Misc
 .DS_Store
 Thumbs.db
+
