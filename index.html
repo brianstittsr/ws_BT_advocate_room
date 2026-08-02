@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#151817" />
+  <title>The Advocate Room — Caregiver Role-Playing Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="The Advocate Room home">
+        <span class="brand-mark">AR</span>
+        <span><strong>The Advocate Room</strong><small>Caregiver story quest</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="sound-button" id="soundButton" aria-pressed="false">♪ Ambient sound</button>
+        <span class="chapter-pill" id="chapterPill">Chapter 5 · The Split</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="welcomeScreen">
+        <div class="hero-copy">
+          <p class="eyebrow">A role-playing story about the choices no one sees</p>
+          <h1>You carry the day.<br><em>Who carries you?</em></h1>
+          <p class="lede">Enter a cinematic caregiver story. Make choices, witness their consequences, and practice a more sustainable path—without judgment.</p>
+          <div class="hero-actions">
+            <button class="primary" id="beginButton">Begin the chapter <span>→</span></button>
+            <button class="text-button" id="howButton">How this experience works</button>
+          </div>
+          <p class="safety-note">Fictional learning experience · Not medical advice · You can pause at any time</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="moon"></div><div class="hall hall-a"></div><div class="hall hall-b"></div>
+          <div class="figure caregiver"></div><div class="figure loved-one"></div>
+          <div class="floating-card card-one">Compassion <strong>8</strong></div>
+          <div class="floating-card card-two">Energy <strong>6</strong></div>
+          <div class="die">20</div>
+        </div>
+      </section>
+
+      <section class="game hidden" id="gameScreen">
+        <aside class="character-panel">
+          <div class="portrait"><span>BT</span><i></i></div>
+          <div><p class="eyebrow">Your role</p><h2>The Caregiver</h2><p class="role-copy">Devoted, capable—and carrying more than you say.</p></div>
+          <div class="stat-list" id="stats"></div>
+          <div class="inventory">
+            <p class="eyebrow">Inner resources</p>
+            <div class="resource"><span>◌</span><div><strong>One pause</strong><small>Use it when the room feels too small.</small></div></div>
+            <div class="resource"><span>◇</span><div><strong>Your voice</strong><small>It may feel quiet. It still counts.</small></div></div>
+          </div>
+        </aside>
+
+        <section class="story-panel">
+          <div class="scene-media" id="sceneMedia">
+            <video id="sceneVideo" muted playsinline loop></video>
+            <div class="media-fallback" id="mediaFallback"><div class="scene-figures"><i></i><i></i></div></div>
+            <div class="media-shade"></div>
+            <div class="scene-label"><span id="sceneNumber">Scene 1 of 4</span><strong id="sceneTitle">The Pause</strong></div>
+            <div class="ai-badge"><span></span> Cinematic story scene</div>
+          </div>
+
+          <div class="narrator-card">
+            <div class="narrator-icon">A</div>
+            <div><p class="eyebrow">The Advocate · Your guide</p><p id="narration"></p></div>
+          </div>
+
+          <div class="choice-area" id="choiceArea">
+            <div class="choice-heading"><div><p class="eyebrow">Choose your response</p><h2 id="prompt"></h2></div><div class="d20-mini"><span>d20</span><strong id="diceValue">—</strong></div></div>
+            <div class="choices" id="choices"></div>
+          </div>
+
+          <div class="consequence hidden" id="consequence">
+            <div class="consequence-top"><span id="consequenceTag">The moment shifts</span><button id="replayButton">↶ Explore another choice</button></div>
+            <h2 id="consequenceTitle"></h2><p id="consequenceBody"></p>
+            <div class="impact-row" id="impactRow"></div>
+            <div class="reflection"><strong>Advocate’s reflection</strong><p id="reflection"></p></div>
+            <button class="primary" id="continueButton">Continue the story <span>→</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="ending hidden" id="endingScreen">
+        <div class="ending-sigil">✦</div><p class="eyebrow">Chapter complete</p><h1 id="endingTitle"></h1><p class="lede" id="endingBody"></p>
+        <div class="ending-stats" id="endingStats"></div>
+        <div class="takeaway"><span>The practice you unlocked</span><strong id="practice"></strong><p id="practiceBody"></p></div>
+        <div class="hero-actions"><button class="primary" id="restartButton">Play a different path</button><button class="text-button" id="summaryButton">View journey summary</button></div>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+      <div class="modal-card"><button class="modal-close" id="closeModal" aria-label="Close">×</button><p class="eyebrow">How it works</p><h2 id="howTitle">A story you can safely rehearse.</h2>
+        <ol><li><strong>Enter a moment.</strong><span>Watch a brief cinematic caregiver scene.</span></li><li><strong>Choose a response.</strong><span>There is no “bad person” answer—only different effects.</span></li><li><strong>Witness the consequence.</strong><span>See what changes for you and your loved one.</span></li><li><strong>Try again.</strong><span>Rehearse a healthier response before the next chapter.</span></li></ol>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
